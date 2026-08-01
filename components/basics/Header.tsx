@@ -7,8 +7,7 @@ import { ShoppingCart, LayoutGrid, List, Search } from "lucide-react";
 
 export default function Header() {
     const { searchQuery, setSearchQuery, viewMode, toggleViewMode } = useUIStore();
-    const getTotalItems = useCartStore((state) => state.getTotalItems);
-    const totalItems = getTotalItems();
+    const totalItems = useCartStore((state) => state.getTotalItems());
 
     return (
         <header className="bg-white border-b border-gray-200 sticky top-0 z-50">
