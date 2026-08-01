@@ -31,7 +31,7 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/carrito" className="hover:text-white transition-colors">
+                                <Link href="/cart" className="hover:text-white transition-colors">
                                     Mi Carrito
                                 </Link>
                             </li>

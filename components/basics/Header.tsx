@@ -40,7 +40,7 @@ export default function Header() {
                         {viewMode === 'grid' ? <List className="w-5 h-5" /> : <LayoutGrid className="w-5 h-5" />}
                     </button>
                     <Link
-                        href="/carrito"
+                        href="/cart"
                         className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors text-sm font-medium relative"
                     >
                         <ShoppingCart className="w-5 h-5" />
