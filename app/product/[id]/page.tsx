@@ -1,6 +1,5 @@
 import ProductOverview from '@/components/products/ProductOverwiew';
 import { useProduct } from '@/hooks/useProducts';
-import { notFound } from 'next/navigation';
 
 interface ProductPageProps {
     params: Promise<{
