@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Product } from '@/types';
 import { useCartStore } from '@/store/useCartStore';
-import { ShoppingBag, Star, Eye } from 'lucide-react';
+import { ShoppingBag, Eye } from 'lucide-react';
 
 interface ProductCardProps {
     product: Product;
@@ -12,17 +12,17 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
     const addItem = useCartStore((state) => state.addItem);
 
+    // Si product.image existe la usa, de lo contrario genera el placeholder con el nombre
+    const imageUrl = product.image || `https://placehold.co/400x400/f3f4f6/6b7280?text=${encodeURIComponent(product.name)}`;
+
     return (
         <div className="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between group">
 
             {/* 1. Imagen del Producto */}
             <div className="relative w-full h-48 bg-gray-50 p-4 flex items-center justify-center overflow-hidden">
                 <img
-                    src={product.image}
-                    alt={product.title}
-                    onError={(e) => {
-                        e.currentTarget.src = `https://placehold.co/400x400/f3f4f6/6b7280?text=Producto`;
-                    }}
+                    src={imageUrl}
+                    alt={product.name}
                     className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
 
@@ -35,23 +35,19 @@ export default function ProductCard({ product }: ProductCardProps) {
             {/* 2. Información del Producto */}
             <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
-                    {/* Rating */}
-                    {product.rating && (
-                        <div className="flex items-center gap-1 text-amber-500 text-xs mb-1">
-                            <Star className="w-3.5 h-3.5 fill-current" />
-                            <span className="font-medium text-gray-700">{product.rating.rate}</span>
-                            <span className="text-gray-400">({product.rating.count})</span>
-                        </div>
-                    )}
-
-                    {/* Título */}
-                    <h3 className="font-semibold text-gray-900 text-sm line-clamp-2 title-clamp" title={product.title}>
-                        {product.title}
+                    {/* Título / Nombre */}
+                    <h3 className="font-semibold text-gray-900 text-sm line-clamp-2 title-clamp" title={product.name}>
+                        {product.name}
                     </h3>
 
                     {/* Descripción corta */}
                     <p className="text-xs text-gray-500 mt-1 line-clamp-2">
                         {product.description}
+                    </p>
+
+                    {/* Stock disponible */}
+                    <p className="text-[11px] text-emerald-600 font-medium mt-2">
+                        Stock: {product.stock} unidades
                     </p>
                 </div>
 

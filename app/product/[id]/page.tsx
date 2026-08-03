@@ -1,9 +1,6 @@
-import productsData from '@/data/productos.json';
-import { Product } from '@/types';
 import ProductOverview from '@/components/products/ProductOverwiew';
+import { useProduct } from '@/hooks/useProducts';
 import { notFound } from 'next/navigation';
-
-const products = productsData as Product[];
 
 interface ProductPageProps {
     params: Promise<{
@@ -13,12 +10,9 @@ interface ProductPageProps {
 
 export default async function ProductPage({ params }: ProductPageProps) {
     const { id } = await params;
+    const productId = Number(id);
 
-    const product = products.find((p) => p.id === Number(id));
+    const { data: product, isLoading, isError, error } = useProduct(productId);
 
-    if (!product) {
-        notFound();
-    }
-
-    return <ProductOverview product={product} />
+    return <ProductOverview product={product} isLoading={isLoading} isError={isError} errorMessage={error?.message} />
 }
