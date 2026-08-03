@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ShoppingCart, Search, LayoutGrid, List, User, LogOut, UserCheck } from 'lucide-react';
+import { ShoppingCart, Search, LayoutGrid, List, User, LogOut, UserCheck, PlusCircle } from 'lucide-react';
 import { useCartStore } from '@/store/useCartStore';
 import { useUIStore } from '@/store/useUIStore';
 import { useAuth, useUser } from '@/hooks/useAuth';
@@ -53,55 +53,61 @@ export default function Header() {
                     {isLoading ? (
                         <div className="w-8 h-8 rounded-lg bg-gray-100 animate-pulse" />
                     ) : user ? (
-                        /* Menú desplegable cuando hay usuario logueado */
-                        <div className="relative">
-                            <button
-                                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                className="p-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2 cursor-pointer"
+                        <div className="flex items-center gap-2">
+                            {/* Botón Nuevo Producto */}
+                            <Link
+                                href="/product/new"
+                                className="flex items-center gap-1.5 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 font-medium text-xs px-3 py-2 rounded-lg transition-colors"
                             >
-                                <User className="w-5 h-5 text-indigo-600" />
-                                <span className="text-xs font-semibold hidden md:inline">{user.username}</span>
-                            </button>
+                                <PlusCircle className="w-4 h-4" />
+                                <span className="hidden sm:inline">Nuevo Producto</span>
+                            </Link>
 
-                            {isMenuOpen && (
-                                <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-1 z-50">
-                                    <Link
-                                        href="/profile"
-                                        onClick={() => setIsMenuOpen(false)}
-                                        className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer"
-                                    >
-                                        <UserCheck className="w-4 h-4 text-gray-500" />
-                                        <span>Mi Perfil</span>
-                                    </Link>
-                                    <div className="border-t border-gray-100 my-1" />
-                                    <button
-                                        onClick={handleLogout}
-                                        disabled={isLoggingOut}
-                                        className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 cursor-pointer disabled:opacity-50"
-                                    >
-                                        <LogOut className="w-4 h-4" />
-                                        <span>{isLoggingOut ? 'Cerrando...' : 'Cerrar sesión'}</span>
-                                    </button>
-                                </div>
-                            )}
+                            {/* Menú desplegable de Usuario */}
+                            <div className="relative">
+                                <button
+                                    onClick={() => setIsMenuOpen(!isMenuOpen)}
+                                    className="p-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2 cursor-pointer"
+                                >
+                                    <User className="w-5 h-5 text-indigo-600" />
+                                    <span className="text-xs font-semibold hidden md:inline">{user.username}</span>
+                                </button>
+
+                                {isMenuOpen && (
+                                    <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-xl shadow-lg py-1 z-50">
+                                        <Link
+                                            href="/profile"
+                                            onClick={() => setIsMenuOpen(false)}
+                                            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer"
+                                        >
+                                            <UserCheck className="w-4 h-4 text-gray-500" />
+                                            <span>Mi Perfil</span>
+                                        </Link>
+                                        <div className="border-t border-gray-100 my-1" />
+                                        <button
+                                            onClick={handleLogout}
+                                            disabled={isLoggingOut}
+                                            className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                                        >
+                                            <LogOut className="w-4 h-4" />
+                                            <span>{isLoggingOut ? 'Cerrando...' : 'Cerrar sesión'}</span>
+                                        </button>
+                                    </div>
+                                )}
+                            </div>
                         </div>
                     ) : (
                         /* Botones cuando NO hay sesión */
                         <div className="flex items-center gap-2">
-                            <Link
-                                href="/login"
-                                className="text-xs font-semibold text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-lg transition-colors"
-                            >
+                            <Link href="/login" className="text-xs font-semibold text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-lg transition-colors">
                                 Iniciar sesión
                             </Link>
-                            <Link
-                                href="/signup"
-                                className="text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg transition-colors"
-                            >
+                            <Link href="/signup" className="text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-lg transition-colors">
                                 Registrarse
                             </Link>
                         </div>
                     )}
+
 
                     {/* 2. Alternar Vista Grid/Lista */}
                     <button

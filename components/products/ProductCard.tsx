@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { Product } from '@/types';
 import { useCartStore } from '@/store/useCartStore';
-import { ShoppingBag, Eye } from 'lucide-react';
+import { useUser } from '@/hooks/useUser';
+import { ShoppingBag, Eye, Pencil } from 'lucide-react';
 
 interface ProductCardProps {
     product: Product;
@@ -11,6 +12,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
     const addItem = useCartStore((state) => state.addItem);
+    const { user } = useUser();
 
     // Si product.image existe la usa, de lo contrario genera el placeholder con el nombre
     const imageUrl = product.image || `https://placehold.co/400x400/f3f4f6/6b7280?text=${encodeURIComponent(product.name)}`;
@@ -30,6 +32,17 @@ export default function ProductCard({ product }: ProductCardProps) {
                 <span className="absolute top-2 left-2 bg-gray-900/80 backdrop-blur-sm text-white text-[10px] uppercase font-semibold px-2 py-0.5 rounded">
                     {product.category}
                 </span>
+
+                {/* Botón Editar Flotante (Solo visible si hay sesión) */}
+                {user && (
+                    <Link
+                        href={`/product/edit/${product.id}`}
+                        title="Editar producto"
+                        className="absolute top-2 right-2 p-1.5 bg-white/90 backdrop-blur-sm text-gray-700 hover:text-indigo-600 hover:bg-white rounded-lg shadow-sm border border-gray-200 transition-all opacity-0 group-hover:opacity-100 sm:opacity-100 cursor-pointer"
+                    >
+                        <Pencil className="w-4 h-4" />
+                    </Link>
+                )}
             </div>
 
             {/* 2. Información del Producto */}
