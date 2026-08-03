@@ -5,12 +5,12 @@ export interface Rating {
 
 export interface Product {
     id: number;
-    title: string;
+    name: string;        // Cambió de title a name
     price: number;
     description: string;
     category: string;
-    image: string;
-    rating?: Rating;
+    stock: number;       // Campo agregado en la DB
+    image?: string;      // Opcional por si no viene del back
 }
 
 export interface CartItem extends Product {
