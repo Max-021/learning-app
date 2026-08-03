@@ -1,4 +1,4 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 
 export interface LoginPayload {
@@ -60,4 +60,20 @@ export const useAuth = () => {
         logout: logoutMutation.mutateAsync,
         isLoggingOut: logoutMutation.isPending,
     };
+};
+
+export const useUser = () => {
+    return useQuery({
+        queryKey: ['user'],
+        queryFn: async () => {
+            try {
+                const { data } = await api.get('/users/me');
+                return data;
+            } catch (error) {
+                return null; // Si da 401 Unauthorized, no hay sesión activa
+            }
+        },
+        retry: false, // No reintentar si da 401
+        staleTime: 1000 * 60 * 15, // Mantener en caché durante 15 min
+    });
 };
